@@ -128,10 +128,22 @@ ul { padding-inline-start: 40px; }
 li { font-weight: 530; }
 .work-entry li:not(:last-child) { margin-block-end: 5px; }
 
+.skills-list { margin: 0; text-align: left; }
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+.skill-row + .skill-row { margin-block-start: 2px; }
+.skill-row dt, .skill-row dd { margin: 0; font-weight: 400; }
+
 @media screen and (max-width: 850px) {
   body { padding: 10px; }
   .resume { padding: 40px 30px; }
   .entry-heading { flex-direction: column; }
+  #certificates .entry-heading { flex-direction: row; }
   .date { font-size: 10pt; }
   ul { padding-inline-start: 25px; }
 }
@@ -192,7 +204,8 @@ li { font-weight: 530; }
   .work-entry ul { margin-block-start: 8px; }
   li { font-size: 10pt; font-weight: 400; line-height: 1.6; }
   .work-entry li:not(:last-child) { margin-block-end: 10px; }
-  .skills-list li:not(:last-child) { margin-block-end: 6px; }
+  .skill-row { grid-template-columns: 1fr; }
+  .skill-row + .skill-row { margin-block-start: 8px; }
 }
 
 @media screen and (max-width: 400px) {
@@ -213,5 +226,5 @@ li { font-weight: 530; }
   .resume { max-inline-size: none; min-block-size: 0; padding: 0; box-shadow: none; }
   .resume-actions { display: none; }
   h2, .entry-heading { break-after: avoid; }
-  .entry, li { break-inside: avoid; }
+  .entry, li, .skill-row { break-inside: avoid; }
 }
