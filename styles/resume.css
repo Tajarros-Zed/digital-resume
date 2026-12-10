@@ -3,9 +3,16 @@
   font-family: Arial, sans-serif;
   --ink: #000;
   --paper: #fff;
-  --desk: #4a4a4a;
+  --desk: #333333;
+  --scroll-thumb: #b8b8b8;
   --link: #1155cc;
   --body-size: 10.5pt;
+  scrollbar-color: var(--scroll-thumb) var(--desk);
+}
+
+@supports not (scrollbar-color: #b8b8b8 #333333) {
+  html::-webkit-scrollbar-track { background-color: var(--desk); }
+  html::-webkit-scrollbar-thumb { background-color: var(--scroll-thumb); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -144,10 +151,7 @@ li { font-weight: 530; }
 }
 
 @media screen and (max-width: 600px) {
-  body {
-    padding: 8px;
-    background: var(--paper);
-  }
+  body { padding: 8px; }
 
   .resume {
     min-block-size: 0;
