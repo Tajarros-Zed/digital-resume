@@ -130,14 +130,9 @@ li { font-weight: 530; }
 
 .skills-list { margin: 0; text-align: left; }
 
-.skill-row {
-  display: grid;
-  grid-template-columns: 11em minmax(0, 1fr);
-  column-gap: 16px;
-}
-
-.skill-row + .skill-row { margin-block-start: 2px; }
-.skill-row dt, .skill-row dd { margin: 0; font-weight: 400; }
+.skill-row dt, .skill-row dd { display: inline; margin: 0; }
+.skill-row dt { font-weight: 700; }
+.skill-row dd { font-weight: 400; }
 
 @media screen and (max-width: 850px) {
   body { padding: 10px; }
@@ -202,10 +197,9 @@ li { font-weight: 530; }
   .date { color: #555; font-size: 9.5pt; font-weight: 400; }
   ul { padding-inline-start: 20px; }
   .work-entry ul { margin-block-start: 8px; }
-  li { font-size: 10pt; font-weight: 400; line-height: 1.6; }
+  li, .skill-row { font-size: 10pt; font-weight: 400; line-height: 1.6; }
   .work-entry li:not(:last-child) { margin-block-end: 10px; }
-  .skill-row { grid-template-columns: 1fr; }
-  .skill-row + .skill-row { margin-block-start: 8px; }
+  .skill-row + .skill-row { margin-block-start: 6px; }
 }
 
 @media screen and (max-width: 400px) {
@@ -213,7 +207,7 @@ li { font-weight: 530; }
   h1 { font-size: 16pt; }
   .contact, .location { font-size: 9pt; }
   .entry-heading h3 { font-size: 10.5pt; }
-  li { font-size: 9.5pt; }
+  li, .skill-row { font-size: 9.5pt; }
 }
 
 @page {
